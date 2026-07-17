@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-eco-50: #f2faf5;
+  --color-eco-100: #e2f3e9;
+  --color-eco-200: #c5e7d4;
+  --color-eco-300: #97d2b2;
+  --color-eco-400: #64b689;
+  --color-eco-500: #3f9a69;
+  --color-eco-600: #2f7d52;
+  --color-eco-700: #266442;
+  --color-eco-800: #205036;
+  --color-eco-900: #1b422e;
+  --color-eco-950: #0e251b;
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce-slow: bounce 2s infinite;
+}
+
+/* Base styles override */
+body {
+  @apply bg-slate-950 text-slate-100 antialiased overflow-x-hidden selection:bg-eco-500 selection:text-white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full border-2 border-slate-950 hover:bg-eco-600 transition-colors;
+}
+
+/* Glassmorphism components */
+.glass-panel {
+  @apply bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl shadow-xl shadow-black/10;
+}
+
+.glass-panel-light {
+  @apply bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl shadow-lg;
+}
+
+.glass-card {
+  @apply bg-slate-900/40 hover:bg-slate-900/60 border border-slate-800 hover:border-eco-500/30 transition-all duration-300 rounded-2xl;
+}
+
+.text-gradient-green {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-eco-400 to-teal-300;
+}
+
+.text-gradient-gold {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-300 to-yellow-500;
+}
+
+/* Animated background elements */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.bg-radial-gradient {
+  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 60%);
+}
+
+/* Micro-animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom form inputs styling */
+.form-input {
+  @apply w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500/30 transition-all duration-200;
+}
+
+.form-label {
+  @apply block text-sm font-semibold text-slate-300 mb-1.5;
+}
